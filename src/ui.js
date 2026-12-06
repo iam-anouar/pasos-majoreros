@@ -8,6 +8,8 @@ const vistaListado = document.getElementById('vista-listado')
 const vistaFicha = document.getElementById('vista-ficha')
 const panel = document.getElementById('panel')
 
+const escritorio = window.matchMedia('(min-width: 900px)')
+
 let rutas = []
 let acciones = {} // funciones que nos pasa main.js (elegir, volver, filtrar, irAParada)
 
@@ -40,7 +42,13 @@ function pintarListado(visibles) {
           <span>${formatoHoras(ruta.horas)}</span>
         </span>
       </button>`
-    li.querySelector('button').addEventListener('click', () => acciones.elegir(ruta.id))
+    const tarjeta = li.querySelector('button')
+    tarjeta.addEventListener('click', () => acciones.elegir(ruta.id))
+    // Al pasar el ratón o el foco por la tarjeta, su ruta se resalta en el mapa
+    tarjeta.addEventListener('pointerenter', () => acciones.previsualizar(ruta.id))
+    tarjeta.addEventListener('pointerleave', () => acciones.previsualizar(null))
+    tarjeta.addEventListener('focus', () => acciones.previsualizar(ruta.id))
+    tarjeta.addEventListener('blur', () => acciones.previsualizar(null))
     lista.append(li)
   })
 }
@@ -67,10 +75,12 @@ function prepararFiltros() {
 export function mostrarFicha(ruta) {
   vistaFicha.className = `ficha ${ruta.dificultad}`
   vistaFicha.innerHTML = `
-    <button type="button" class="volver" id="volver">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Todas las rutas
-    </button>
+    <div class="barra-ficha">
+      <button type="button" class="volver" id="volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Todas las rutas
+      </button>
+    </div>
 
     ${insignia(ruta.dificultad)}
     <h2 id="titulo-ficha" tabindex="-1">${ruta.nombre}</h2>
@@ -109,9 +119,12 @@ export function mostrarFicha(ruta) {
 
   vistaListado.hidden = true
   vistaFicha.hidden = false
+  entrar(vistaFicha, 'desde-derecha')
   panel.scrollTop = 0
+  // En móvil subimos arriba: se ve la ruta en el mapa y justo debajo el título
+  if (!escritorio.matches) window.scrollTo({ top: 0 })
   // Llevamos el foco al título para que el lector de pantalla lo anuncie
-  vistaFicha.querySelector('#titulo-ficha').focus()
+  vistaFicha.querySelector('#titulo-ficha').focus({ preventScroll: true })
 }
 
 function etapa(parada, indice) {
@@ -132,8 +145,17 @@ function etapa(parada, indice) {
 export function mostrarListado(idAnterior) {
   vistaFicha.hidden = true
   vistaListado.hidden = false
+  entrar(vistaListado, 'desde-izquierda') // sale por donde entró (coherencia espacial)
   const tarjeta = lista.querySelector(`[data-id="${idAnterior}"]`)
   if (tarjeta) tarjeta.focus()
+}
+
+// Animación corta de entrada. La ficha entra desde la derecha y,
+// al volver, el listado entra desde la izquierda: el mismo camino de ida y vuelta.
+function entrar(elemento, clase) {
+  elemento.classList.remove('desde-derecha', 'desde-izquierda')
+  void elemento.offsetWidth // reinicia la animación
+  elemento.classList.add(clase)
 }
 
 /** Datos de una ruta en texto, para la guía por voz */

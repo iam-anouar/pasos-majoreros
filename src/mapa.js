@@ -25,12 +25,15 @@ export function crearMapa(idContenedor) {
   L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa)
 
   // --- Capas base ---
+  // className 'capa-atenuada': el mapa base pierde color para que las rutas destaquen
   const callejero = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
+    className: 'capa-atenuada',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   })
   const topografico = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
     maxZoom: 17,
+    className: 'capa-atenuada',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)',
   })
   const satelite = L.tileLayer(
@@ -39,9 +42,13 @@ export function crearMapa(idContenedor) {
   )
   topografico.addTo(mapa) // por defecto: topográfico, el más útil para caminar
 
-  L.control
+  const selectorCapas = L.control
     .layers({ Topográfico: topografico, Callejero: callejero, Satélite: satelite }, null, { position: 'topright' })
     .addTo(mapa)
+  // Leaflet trae el texto en inglés ("Layers"): lo traducimos
+  const botonCapas = selectorCapas.getContainer().querySelector('.leaflet-control-layers-toggle')
+  botonCapas.title = 'Capas del mapa'
+  botonCapas.setAttribute('aria-label', 'Cambiar capa del mapa')
 
   // --- Marcador del punto de salida ---
   L.marker([INICIO.lat, INICIO.lng], {
@@ -123,6 +130,17 @@ export function seleccionarRuta(ruta) {
   })
 
   mapa.flyToBounds(capasRuta[ruta.id].grupo.getBounds(), { padding: [40, 40], duration: reducirMovimiento() ? 0 : 0.6 })
+}
+
+/** Vista previa: al pasar por una tarjeta se resalta su ruta en el mapa */
+export function previsualizarRuta(id) {
+  if (rutaActiva) return // con una ruta abierta no cambiamos nada
+  Object.entries(capasRuta).forEach(([idRuta, capa]) => {
+    const resaltada = !id || idRuta === id
+    capa.linea.setStyle({ opacity: resaltada ? 1 : 0.3, weight: idRuta === id ? 6 : 4.5 })
+    capa.borde.setStyle({ opacity: resaltada ? 0.9 : 0.25, weight: idRuta === id ? 10 : 8 })
+    if (idRuta === id) capa.grupo.bringToFront()
+  })
 }
 
 /** Muestra u oculta rutas según el filtro de dificultad */

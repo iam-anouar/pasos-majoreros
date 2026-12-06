@@ -8,7 +8,7 @@ import 'leaflet/dist/leaflet.css'
 import './style.css' // el último, para poder sobrescribir Bootstrap y Leaflet
 
 import { cargarRutas } from './rutas.js'
-import { crearMapa, dibujarRutas, seleccionarRuta, filtrarRutas, irAParada, verTodas } from './mapa.js'
+import { crearMapa, dibujarRutas, seleccionarRuta, filtrarRutas, irAParada, verTodas, previsualizarRuta } from './mapa.js'
 import { crearBotonGps } from './gps.js'
 import { iniciarUI, mostrarFicha, mostrarListado, textoRuta } from './ui.js'
 import { iniciarAccesibilidad, hablar } from './accesibilidad.js'
@@ -31,7 +31,7 @@ async function iniciar() {
   }
 
   dibujarRutas(rutas, elegir)
-  iniciarUI(rutas, { elegir, volver, filtrar: filtrarRutas, irAParada: verParada })
+  iniciarUI(rutas, { elegir, volver, filtrar: filtrarRutas, irAParada: verParada, previsualizar: previsualizarRuta })
 
   // Si la dirección trae una ruta (#r2), la abrimos: así se puede compartir el enlace
   abrirDesdeEnlace()
