@@ -8,19 +8,55 @@ import 'leaflet/dist/leaflet.css'
 import './style.css' // el último, para poder sobrescribir Bootstrap y Leaflet
 
 import { cargarRutas } from './rutas.js'
-import { crearMapa, dibujarRutas, seleccionarRuta } from './mapa.js'
+import { crearMapa, dibujarRutas, seleccionarRuta, filtrarRutas, irAParada, verTodas } from './mapa.js'
 import { crearBotonGps } from './gps.js'
+import { iniciarUI, mostrarFicha, mostrarListado } from './ui.js'
+
+let rutas = []
+let idActiva = null
 
 async function iniciar() {
   const mapa = crearMapa('mapa')
   crearBotonGps(mapa, 'estado-gps')
 
   try {
-    const rutas = await cargarRutas()
-    dibujarRutas(rutas, (id) => seleccionarRuta(rutas.find((r) => r.id === id)))
+    rutas = await cargarRutas()
   } catch (error) {
+    document.getElementById('lista-rutas').innerHTML =
+      '<li class="nota-ruta">No se han podido cargar las rutas. Comprueba tu conexión y recarga la página.</li>'
     console.error(error)
+    return
   }
+
+  dibujarRutas(rutas, elegir)
+  iniciarUI(rutas, { elegir, volver, filtrar: filtrarRutas, irAParada })
+
+  // Si la dirección trae una ruta (#r2), la abrimos: así se puede compartir el enlace
+  abrirDesdeEnlace()
+  window.addEventListener('hashchange', abrirDesdeEnlace)
+}
+
+function elegir(id) {
+  const ruta = rutas.find((r) => r.id === id)
+  if (!ruta) return
+  idActiva = id
+  seleccionarRuta(ruta)
+  mostrarFicha(ruta)
+  if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`)
+}
+
+function volver() {
+  const anterior = idActiva
+  idActiva = null
+  seleccionarRuta(null)
+  verTodas()
+  mostrarListado(anterior)
+  history.replaceState(null, '', location.pathname)
+}
+
+function abrirDesdeEnlace() {
+  const id = location.hash.slice(1)
+  if (id && id !== idActiva) elegir(id)
 }
 
 iniciar()

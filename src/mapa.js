@@ -12,6 +12,7 @@ const capasRuta = {} // id de ruta -> capa de Leaflet con su línea
 let capaParadas // marcadores de la ruta seleccionada
 let marcadoresParadas = [] // para abrirlos desde la lista de etapas
 let rutaActiva = null
+let limitesTodas // encuadre con todas las rutas
 
 /** Crea el mapa con sus capas base y el punto de inicio */
 export function crearMapa(idContenedor) {
@@ -44,7 +45,7 @@ export function crearMapa(idContenedor) {
 
   // --- Marcador del punto de salida ---
   L.marker([INICIO.lat, INICIO.lng], {
-    icon: L.divIcon({ className: 'marcador-inicio', html: '<span></span>', iconSize: [28, 28] }),
+    icon: L.divIcon({ className: 'marcador-inicio', html: '<span>S</span>', iconSize: [32, 32] }),
     title: `Salida: ${INICIO.nombre}`,
     alt: `Salida: ${INICIO.nombre}`,
     zIndexOffset: 1000,
@@ -74,7 +75,13 @@ export function dibujarRutas(rutas, alElegir) {
     limites.extend(grupo.getBounds())
   })
 
-  mapa.fitBounds(limites, { padding: [24, 24] })
+  limitesTodas = limites
+  verTodas()
+}
+
+/** Encuadra todas las rutas */
+export function verTodas() {
+  mapa.fitBounds(limitesTodas, { padding: [24, 24] })
 }
 
 /** Resalta una ruta, atenúa las demás y muestra sus paradas */

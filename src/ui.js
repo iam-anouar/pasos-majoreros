@@ -1,0 +1,142 @@
+// =========================================================
+// ui.js · Listado de rutas, filtros y ficha de cada ruta
+// =========================================================
+import { DIFICULTAD, INICIO, formatoKm, formatoHoras } from './rutas.js'
+
+const lista = document.getElementById('lista-rutas')
+const vistaListado = document.getElementById('vista-listado')
+const vistaFicha = document.getElementById('vista-ficha')
+const panel = document.getElementById('panel')
+
+let rutas = []
+let acciones = {} // funciones que nos pasa main.js (elegir, volver, filtrar, irAParada)
+
+/** Prepara la interfaz con las rutas cargadas */
+export function iniciarUI(datos, callbacks) {
+  rutas = datos
+  acciones = callbacks
+  pintarListado(rutas)
+  prepararFiltros()
+}
+
+// ---------- Listado ----------
+function pintarListado(visibles) {
+  lista.innerHTML = ''
+  if (visibles.length === 0) {
+    lista.innerHTML = '<li class="nota-ruta">No hay rutas con esa dificultad.</li>'
+    return
+  }
+  visibles.forEach((ruta) => {
+    const li = document.createElement('li')
+    li.innerHTML = `
+      <button type="button" class="tarjeta ${ruta.dificultad}" data-id="${ruta.id}">
+        <span class="tarjeta-cabeza">
+          <span class="tarjeta-titulo">${ruta.nombre}</span>
+          ${insignia(ruta.dificultad)}
+        </span>
+        <span class="datos-cortos">
+          <span>${formatoKm(ruta.distanciaKm)}</span>
+          <span>+${ruta.subidaM} m de subida</span>
+          <span>${formatoHoras(ruta.horas)}</span>
+        </span>
+      </button>`
+    li.querySelector('button').addEventListener('click', () => acciones.elegir(ruta.id))
+    lista.append(li)
+  })
+}
+
+function insignia(dificultad) {
+  return `<span class="insignia ${dificultad}">${DIFICULTAD[dificultad]}</span>`
+}
+
+// ---------- Filtros por dificultad ----------
+function prepararFiltros() {
+  const botones = document.querySelectorAll('.filtro')
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b === boton)))
+      const filtro = boton.dataset.filtro
+      const visibles = filtro === 'todas' ? rutas : rutas.filter((r) => r.dificultad === filtro)
+      pintarListado(visibles)
+      acciones.filtrar(visibles.map((r) => r.id))
+    })
+  })
+}
+
+// ---------- Ficha de una ruta ----------
+export function mostrarFicha(ruta) {
+  vistaFicha.className = `ficha ${ruta.dificultad}`
+  vistaFicha.innerHTML = `
+    <button type="button" class="volver" id="volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Todas las rutas
+    </button>
+
+    ${insignia(ruta.dificultad)}
+    <h2 id="titulo-ficha" tabindex="-1">${ruta.nombre}</h2>
+    <p>${ruta.descripcion}</p>
+
+    <dl class="cifras">
+      <div><dt>Distancia</dt><dd>${formatoKm(ruta.distanciaKm)}</dd></div>
+      <div><dt>Tiempo estimado</dt><dd>${formatoHoras(ruta.horas)}</dd></div>
+      <div><dt>Subida acumulada</dt><dd>+${ruta.subidaM} m</dd></div>
+      <div><dt>Bajada acumulada</dt><dd>−${ruta.bajadaM} m</dd></div>
+    </dl>
+
+    <div class="acciones">
+      <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=${INICIO.lat},${INICIO.lng}&travelmode=walking" target="_blank" rel="noopener">
+        Cómo llegar a la salida<span class="visually-hidden"> (se abre en otra pestaña)</span>
+      </a>
+      <a class="boton boton-secundario" href="${ruta.gpx}" download>Descargar GPX</a>
+    </div>
+
+    <section class="etapas" aria-labelledby="titulo-etapas">
+      <h3 id="titulo-etapas">Etapas del recorrido</h3>
+      <ol>
+        ${ruta.paradas.map((p, i) => etapa(p, i)).join('')}
+      </ol>
+    </section>
+
+    <p class="nota-ruta">
+      Altitud máxima: ${ruta.altitudMax} m. El tiempo es orientativo: 4 km/h más una hora
+      por cada 400 m de subida, sin contar paradas.
+    </p>`
+
+  vistaFicha.querySelector('#volver').addEventListener('click', acciones.volver)
+  vistaFicha.querySelectorAll('.etapa-boton').forEach((b) =>
+    b.addEventListener('click', () => acciones.irAParada(Number(b.dataset.indice))),
+  )
+
+  vistaListado.hidden = true
+  vistaFicha.hidden = false
+  panel.scrollTop = 0
+  // Llevamos el foco al título para que el lector de pantalla lo anuncie
+  vistaFicha.querySelector('#titulo-ficha').focus()
+}
+
+function etapa(parada, indice) {
+  const marca = parada.tipo === 'inicio' ? 'S' : parada.tipo === 'fin' ? 'F' : parada.orden - 1
+  const nombreMarca = parada.tipo === 'inicio' ? 'Salida' : parada.tipo === 'fin' ? 'Llegada' : `Parada ${parada.orden - 1}`
+  return `
+    <li>
+      <span class="etapa-num" aria-hidden="true">${marca}</span>
+      <button type="button" class="etapa-boton" data-indice="${indice}">
+        <span class="visually-hidden">${nombreMarca}: </span>${parada.nombre}
+      </button>
+      <span class="etapa-datos">Km ${parada.km.toLocaleString('es-ES')}, ${parada.altitud} m de altitud</span>
+      <p>${parada.descripcion}</p>
+    </li>`
+}
+
+/** Vuelve al listado y devuelve el foco a la tarjeta de la ruta */
+export function mostrarListado(idAnterior) {
+  vistaFicha.hidden = true
+  vistaListado.hidden = false
+  const tarjeta = lista.querySelector(`[data-id="${idAnterior}"]`)
+  if (tarjeta) tarjeta.focus()
+}
+
+/** Datos de una ruta en texto, para la guía por voz */
+export function textoRuta(ruta) {
+  return `${ruta.nombre}. Dificultad ${DIFICULTAD[ruta.dificultad].toLowerCase()}. ${formatoKm(ruta.distanciaKm).replace('km', 'kilómetros')}, unos ${formatoHoras(ruta.horas).replace('h', 'horas').replace('min', 'minutos')}. ${ruta.descripcion}`
+}

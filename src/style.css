@@ -218,9 +218,12 @@ button:active, .boton:active {
   align-items: start;
   gap: 0.5rem;
 }
-.tarjeta h2 {
+.tarjeta-titulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
   font-size: 1.2rem;
-  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 .datos-cortos {
   display: flex;
@@ -264,7 +267,8 @@ button:active, .boton:active {
 
 /* ---------- 7. Ficha de ruta ---------- */
 .volver {
-  display: inline-flex;
+  display: flex;
+  margin-bottom: 0.75rem;
   align-items: center;
   gap: 0.35rem;
   min-height: 2.75rem;
@@ -372,6 +376,16 @@ button:active, .boton:active {
   font-weight: 700;
   font-size: 0.9rem;
 }
+.etapas li:first-child .etapa-num {
+  background: var(--atlantico); /* salida: mismo color que en el mapa */
+}
+.etapas li:last-child .etapa-num {
+  background: var(--basalto); /* llegada */
+}
+/* El título recibe el foco por código (no con el teclado): sin recuadro */
+#titulo-ficha:focus {
+  outline: none;
+}
 .etapa-boton {
   padding: 0;
   border: 0;
@@ -402,12 +416,15 @@ button:active, .boton:active {
 
 /* ---------- 8. Mapa: marcadores y controles ---------- */
 .marcador-inicio span {
-  display: block;
-  width: 28px;
-  height: 28px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--atlantico);
-  border: 4px solid var(--blanco);
+  color: var(--blanco);
+  font-weight: 700;
+  border: 3px solid var(--blanco);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 .marcador-parada span {
