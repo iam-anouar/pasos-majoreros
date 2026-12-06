@@ -559,49 +559,107 @@ button:active, .boton:active {
 /* ---------- 9. Pie ---------- */
 .pie {
   background: var(--basalto);
-  color: #e7e5e4;
-  padding: 2rem 1rem;
+  color: #d6d3d1;
   font-size: 0.95rem;
 }
 .pie a {
   color: var(--blanco);
+  text-underline-offset: 3px;
 }
-.pie-columnas {
+.pie a:hover {
+  color: #fdba74; /* volcán claro: contraste alto sobre basalto */
+}
+.pie :focus-visible {
+  outline-color: var(--blanco);
+}
+.pie-contenido {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  padding: 2.5rem 1.25rem 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
 }
-.pie-marca {
+@media (min-width: 700px) {
+  .pie-contenido {
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+  }
+}
+.pie-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
   font-family: var(--fuente-titulos);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.pie-logo-icono {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.pie-logo-icono rect { fill: var(--volcan); }
+.pie-logo-icono path { fill: var(--blanco); }
+.pie p {
+  margin: 0 0 0.5rem;
+}
+.pie-emergencia {
+  font-weight: 700;
   color: var(--blanco);
-  margin-bottom: 0.25rem;
 }
 .pie-titulo {
   font-family: var(--fuente-texto);
   font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0;
   color: var(--blanco);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
 }
-
-/* Cambio entre listado y ficha: entra por un lado y vuelve por el mismo */
-@keyframes desde-derecha {
-  from { opacity: 0; transform: translateX(1.5rem); }
+.pie-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.15rem;
 }
-@keyframes desde-izquierda {
-  from { opacity: 0; transform: translateX(-1.5rem); }
+.pie-nav a {
+  display: inline-block;
+  padding: 0.3rem 0; /* zona de pulsación más cómoda */
+  text-decoration: none;
 }
-.desde-derecha { animation: desde-derecha 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.desde-izquierda { animation: desde-izquierda 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-
-/* Tarjetas: se hunden un poco al pulsar */
-.tarjeta {
-  transition: transform 100ms ease-out, border-color 150ms ease, box-shadow 150ms ease;
+.pie-nav a:hover {
+  text-decoration: underline;
 }
-.tarjeta:hover {
-  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.08);
+.cc-iconos {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+  padding: 0.35rem;
+  border-radius: 0.5rem;
+  background: var(--blanco); /* los iconos oficiales son negros: fondo claro */
+}
+.cc-iconos img {
+  display: block;
+}
+.pie-registro {
+  font-size: 0.9rem;
+}
+.pie-base {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 1.25rem 1.25rem 6rem; /* abajo: hueco para el botón flotante de accesibilidad */
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-size: 0.85rem;
+  color: #a8a29e;
+}
+.pie-base p {
+  margin: 0;
+  max-width: none;
 }
 
 /* ---------- 10. Preferencias del sistema ----------

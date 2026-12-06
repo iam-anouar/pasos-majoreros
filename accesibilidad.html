@@ -75,33 +75,61 @@
     </main>
 
     <footer class="pie">
-      <div class="pie-columnas">
-        <div>
-          <p class="pie-marca">Pasos Majoreros</p>
+      <div class="pie-contenido">
+        <!-- Marca -->
+        <div class="pie-marca-bloque">
+          <a class="pie-logo" href="./" aria-label="Pasos Majoreros, inicio">
+            <svg class="pie-logo-icono" viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="8" />
+              <path d="M11 4c3 0 4.5 3.4 4.5 7.2S13.6 19 11 19s-4-3.3-4-7.4S8 4 11 4Zm-2.6 17.5h5.4l-.4 3.3c-.3 2-1.5 3.2-2.4 3.2s-2.2-1.2-2.4-3.2l-.2-3.3ZM21 8c2.6 0 4 3.2 4 7.2S23.4 23 21 23s-4.4-3.4-4.4-7.4S18.2 8 21 8Zm-2.7 17.5h5.4l-.3 2.4c-.3 1.8-1.4 2.9-2.4 2.9s-2.1-1.1-2.4-2.9l-.3-2.4Z" />
+            </svg>
+            <span>Pasos Majoreros</span>
+          </a>
           <p>Rutas a pie desde el Parque Tecnológico de Fuerteventura.</p>
+          <p class="pie-emergencia">Emergencias: <a href="tel:112">112</a></p>
         </div>
-        <div>
-          <h2 class="pie-titulo">Licencias</h2>
+
+        <!-- Navegación -->
+        <nav class="pie-nav" aria-label="Pie de página">
+          <h2 class="pie-titulo">La web</h2>
+          <ul>
+            <li><a href="./#titulo-rutas">Rutas</a></li>
+            <li><a href="./#como-llegar">Cómo llegar</a></li>
+            <li><a href="./#consejos">Antes de salir</a></li>
+            <li><a href="accesibilidad.html">Declaración de accesibilidad</a></li>
+          </ul>
+        </nav>
+
+        <!-- Licencia del contenido -->
+        <div class="pie-licencia">
+          <h2 class="pie-titulo">Licencia</h2>
+          <a class="cc-iconos" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">
+            <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" width="26" height="26" />
+            <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" width="26" height="26" />
+            <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" width="26" height="26" />
+            <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" width="26" height="26" />
+            <span class="visually-hidden">Licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0</span>
+          </a>
           <p>
-            Textos, rutas y diseño:
-            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a><br />
-            Código: <a href="https://opensource.org/license/mit">MIT</a><br />
-            Registro Safe Creative: <a href="https://www.safecreative.org/work/2612067868257-pasos-majoreros">2612067868257</a>
+            Las rutas, los textos y el diseño se pueden compartir y adaptar
+            citando la autoría, sin uso comercial y con la misma licencia.
+          </p>
+          <p class="pie-registro">
+            Obra registrada en Safe Creative:
+            <a href="https://www.safecreative.org/work/2612067868257-pasos-majoreros">2612067868257</a>
           </p>
         </div>
-        <div>
-          <h2 class="pie-titulo">Datos del mapa</h2>
-          <p>
-            Caminos y mapa: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (ODbL)<br />
-            Topográfico: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)<br />
-            Satélite: © Esri, Maxar, Earthstar Geographics<br />
-            Visor: <a href="https://leafletjs.com">Leaflet</a>
-          </p>
-        </div>
-        <div>
-          <h2 class="pie-titulo">Accesibilidad</h2>
-          <p><a href="accesibilidad.html">Declaración de accesibilidad</a></p>
-        </div>
+      </div>
+
+      <!-- Atribuciones obligatorias de los mapas y derechos -->
+      <div class="pie-base">
+        <p>© 2026 Anouar Outouli</p>
+        <p>
+          Mapa: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>,
+          © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA),
+          imágenes de satélite © Esri, Maxar, Earthstar Geographics.
+          Visor: <a href="https://leafletjs.com">Leaflet</a>.
+        </p>
       </div>
     </footer>
 
