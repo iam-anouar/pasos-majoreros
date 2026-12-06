@@ -1,13 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pasos-majoreros</title>
+    <meta name="description" content="Rutas a pie desde el Parque Tecnológico de Fuerteventura." />
+    <title>Pasos Majoreros · Rutas a pie desde el Parque Tecnológico</title>
+
+    <!-- Fuentes de Google Fonts (las mismas que en el Figma) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- Enlace para saltar al contenido (accesibilidad con teclado) -->
+    <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+    <!-- CABECERA -->
+    <header class="cabecera">
+      <nav class="navbar navbar-dark container-fluid" aria-label="Principal">
+        <a class="navbar-brand" href="./">Pasos Majoreros</a>
+        <ul class="navbar-nav flex-row gap-3">
+          <li class="nav-item"><a class="nav-link" href="#rutas">Rutas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="contenido" class="container-fluid py-3">
+      <h1>Rutas a pie desde el Parque Tecnológico</h1>
+      <p>Tres rutas que salen del Parque Tecnológico de Fuerteventura.</p>
+
+      <!-- Aquí irá el mapa de Leaflet (Paso 4) -->
+      <div id="mapa" class="mapa" aria-label="Mapa de las rutas"></div>
+
+      <!-- Aquí irán las tarjetas de las rutas (Paso 5) -->
+      <section id="rutas" aria-labelledby="titulo-rutas">
+        <h2 id="titulo-rutas">Rutas</h2>
+        <span class="badge badge-facil">Fácil</span>
+        <span class="badge badge-media">Media</span>
+        <span class="badge badge-dificil">Difícil</span>
+      </section>
+    </main>
+
+    <!-- PIE DE PÁGINA con licencias y atribuciones -->
+    <footer class="pie">
+      <div class="container-fluid py-4">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <p class="pie-titulo">Pasos Majoreros</p>
+            <p>Proyecto académico · 2º DAW.</p>
+          </div>
+          <div class="col-md-4">
+            <p class="pie-titulo">Licencias</p>
+            <p>
+              Textos y rutas:
+              <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a><br />
+              Código: <a href="https://opensource.org/license/mit">MIT</a><br />
+              Obra registrada en Safe Creative
+            </p>
+          </div>
+          <div class="col-md-4">
+            <p class="pie-titulo">Datos cartográficos</p>
+            <p>
+              © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a><br />
+              Mapa: <a href="https://leafletjs.com">Leaflet</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
