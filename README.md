@@ -2,7 +2,8 @@
 
 Rutas a pie que salen del Parque Tecnológico de Fuerteventura (Los Estancos), con mapa interactivo, ubicación en tiempo real y fichas accesibles.
 
-**Web:** https://iam-anouar.github.io/pasos-majoreros/
+**Web:** https://iam-anouar.github.io/pasos-majoreros/  
+**Diseño en Figma:** [Pasos Majoreros · Rutas a pie desde el Parque Tecnológico](https://www.figma.com/design/KpTLCEyb70drciJKpvD9rR)
 
 ## Qué ofrece
 
@@ -34,7 +35,7 @@ Rutas a pie que salen del Parque Tecnológico de Fuerteventura (Los Estancos), c
 | Web Speech API | Guía por voz |
 | GitHub Actions + Pages | Publicación automática con HTTPS |
 
-El diseño (colores, tipografía, componentes y prototipo) está en Figma: https://www.figma.com/design/KpTLCEyb70drciJKpvD9rR/Pasos-Majoreros-%C2%B7-Rutas-a-pie-desde-el-Parque-Tecnol%C3%B3gico?node-id=2-5&p=f&t=rwI0klmx9NUZGWPH-0
+El diseño (colores, tipografía, componentes y prototipo) está en [Figma](https://www.figma.com/design/KpTLCEyb70drciJKpvD9rR).
 
 ## Puesta en marcha
 
