@@ -10,12 +10,14 @@ import './style.css' // el último, para poder sobrescribir Bootstrap y Leaflet
 import { cargarRutas } from './rutas.js'
 import { crearMapa, dibujarRutas, seleccionarRuta, filtrarRutas, irAParada, verTodas } from './mapa.js'
 import { crearBotonGps } from './gps.js'
-import { iniciarUI, mostrarFicha, mostrarListado } from './ui.js'
+import { iniciarUI, mostrarFicha, mostrarListado, textoRuta } from './ui.js'
+import { iniciarAccesibilidad, hablar } from './accesibilidad.js'
 
 let rutas = []
 let idActiva = null
 
 async function iniciar() {
+  iniciarAccesibilidad()
   const mapa = crearMapa('mapa')
   crearBotonGps(mapa, 'estado-gps')
 
@@ -29,7 +31,7 @@ async function iniciar() {
   }
 
   dibujarRutas(rutas, elegir)
-  iniciarUI(rutas, { elegir, volver, filtrar: filtrarRutas, irAParada })
+  iniciarUI(rutas, { elegir, volver, filtrar: filtrarRutas, irAParada: verParada })
 
   // Si la dirección trae una ruta (#r2), la abrimos: así se puede compartir el enlace
   abrirDesdeEnlace()
@@ -42,7 +44,15 @@ function elegir(id) {
   idActiva = id
   seleccionarRuta(ruta)
   mostrarFicha(ruta)
+  hablar(textoRuta(ruta))
   if (location.hash !== `#${id}`) history.replaceState(null, '', `#${id}`)
+}
+
+// Desde la lista de etapas: centra el mapa en la parada y la lee si la voz está activa
+function verParada(indice) {
+  irAParada(indice)
+  const parada = rutas.find((r) => r.id === idActiva).paradas[indice]
+  hablar(`${parada.nombre}. Kilómetro ${parada.km.toLocaleString('es-ES')}. ${parada.descripcion}`)
 }
 
 function volver() {

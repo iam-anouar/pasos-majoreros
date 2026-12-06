@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tres rutas a pie que salen del Parque Tecnológico de Fuerteventura: mapa, distancia, desnivel, dificultad y puntos de interés." />
+    <meta name="theme-color" content="#0f5e78" />
+    <title>Declaración de accesibilidad · Pasos Majoreros</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Fuentes (las mismas del sistema de diseño en Figma) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+      <a class="marca" href="./" aria-label="Pasos Majoreros, inicio">
+        <svg class="marca-icono" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M11 4c3 0 4.5 3.4 4.5 7.2S13.6 19 11 19s-4-3.3-4-7.4S8 4 11 4Zm-2.6 17.5h5.4l-.4 3.3c-.3 2-1.5 3.2-2.4 3.2s-2.2-1.2-2.4-3.2l-.2-3.3ZM21 8c2.6 0 4 3.2 4 7.2S23.4 23 21 23s-4.4-3.4-4.4-7.4S18.2 8 21 8Zm-2.7 17.5h5.4l-.3 2.4c-.3 1.8-1.4 2.9-2.4 2.9s-2.1-1.1-2.4-2.9l-.3-2.4Z" />
+        </svg>
+        <span>Pasos Majoreros</span>
+      </a>
+    </header>
+
+    <main id="contenido" class="pagina-texto">
+      <p><a href="./">Volver a las rutas</a></p>
+      <h1>Declaración de accesibilidad</h1>
+      <p>
+        Pasos Majoreros se compromete a que su web sea accesible para todas las personas,
+        de acuerdo con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2, nivel AA.
+      </p>
+
+      <h2>Situación de cumplimiento</h2>
+      <p>
+        La web es <strong>parcialmente conforme</strong> con las WCAG 2.2 AA por los aspectos
+        que se indican más abajo.
+      </p>
+
+      <h2>Qué hemos hecho</h2>
+      <ul>
+        <li>Colores con un contraste mínimo de 4,5:1 en el texto.</li>
+        <li>Todo se puede usar con el teclado, con el foco siempre visible.</li>
+        <li>Cada ruta tiene una lista de etapas en texto, como alternativa al mapa.</li>
+        <li>La dificultad se indica siempre con texto, no solo con color.</li>
+        <li>Panel de accesibilidad con tamaño de letra, alto contraste y guía por voz.</li>
+        <li>Se respetan las preferencias del sistema de reducir movimiento y transparencias.</li>
+      </ul>
+
+      <h2>Contenido no accesible</h2>
+      <ul>
+        <li>
+          Las imágenes del mapa (teselas) proceden de servicios externos y no tienen texto
+          alternativo. La información equivalente está en la ficha y en la lista de etapas de cada ruta.
+        </li>
+        <li>La guía por voz depende del navegador y puede no estar disponible en todos.</li>
+      </ul>
+
+      <h2>Preparación de esta declaración</h2>
+      <p>
+        Esta declaración se preparó el 6 de diciembre de 2026 mediante una autoevaluación con
+        Lighthouse, axe DevTools y pruebas manuales con teclado y lector de pantalla.
+      </p>
+
+      <h2>Comentarios y contacto</h2>
+      <p>
+        Si encuentras alguna barrera de accesibilidad, cuéntanoslo abriendo una incidencia en
+        <a href="https://github.com/iam-anouar/pasos-majoreros/issues">el repositorio del proyecto</a>.
+      </p>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-columnas">
+        <div>
+          <p class="pie-marca">Pasos Majoreros</p>
+          <p>Rutas a pie desde el Parque Tecnológico de Fuerteventura.</p>
+        </div>
+        <div>
+          <h2 class="pie-titulo">Licencias</h2>
+          <p>
+            Textos, rutas y diseño:
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">CC BY-NC-SA 4.0</a><br />
+            Código: <a href="https://opensource.org/license/mit">MIT</a><br />
+            Obra registrada en <a href="https://www.safecreative.org/">Safe Creative</a>
+          </p>
+        </div>
+        <div>
+          <h2 class="pie-titulo">Datos del mapa</h2>
+          <p>
+            Caminos y mapa: © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a> (ODbL)<br />
+            Topográfico: © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)<br />
+            Satélite: © Esri, Maxar, Earthstar Geographics<br />
+            Visor: <a href="https://leafletjs.com">Leaflet</a>
+          </p>
+        </div>
+        <div>
+          <h2 class="pie-titulo">Accesibilidad</h2>
+          <p><a href="accesibilidad.html">Declaración de accesibilidad</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pagina.js"></script>
+  </body>
+</html>

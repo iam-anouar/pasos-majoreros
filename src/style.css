@@ -514,6 +514,9 @@ button:active, .boton:active {
   button:active, .boton:active {
     transform: none;
   }
+  .interruptor::after {
+    transition: none;
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
   .cabecera {
@@ -584,4 +587,218 @@ button:active, .boton:active {
 }
 .estado-gps.es-error {
   border-left-color: var(--dificil);
+}
+
+/* ---------- 12. Botón y panel de accesibilidad ----------
+   Botón flotante abajo a la izquierda, siempre visible.
+   En móvil es redondo; en escritorio muestra también el texto. */
+.boton-accesibilidad {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  padding: 0 1rem;
+  border: 3px solid var(--blanco);
+  border-radius: 999px;
+  background: var(--atlantico);
+  color: var(--blanco);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.boton-accesibilidad svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.boton-accesibilidad:hover {
+  background: #0b4a5f;
+}
+.boton-accesibilidad:focus-visible {
+  outline: 3px solid var(--basalto);
+  outline-offset: 3px;
+}
+@media (max-width: 899px) {
+  .texto-boton-a11y {
+    /* oculto a la vista, pero el lector de pantalla lo sigue leyendo */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .boton-accesibilidad {
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+.panel-a11y {
+  width: min(24rem, calc(100vw - 2rem));
+  margin: auto auto 1rem 1rem; /* aparece junto al botón, abajo a la izquierda */
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--blanco);
+  color: var(--basalto);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.panel-a11y::backdrop {
+  background: rgba(28, 25, 23, 0.45);
+}
+.panel-a11y-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  background: var(--atlantico);
+  color: var(--blanco);
+}
+.panel-a11y-cabeza h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.cerrar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--blanco);
+}
+.cerrar:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.cerrar svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.cerrar:focus-visible {
+  outline-color: var(--blanco);
+}
+.ajuste {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+.ajuste h3 {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  letter-spacing: 0;
+  margin: 0 0 0.25rem;
+}
+.ajuste p {
+  margin: 0;
+  color: var(--malpais);
+  font-size: 0.9rem;
+}
+.ajuste-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.selector-tamano {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.selector-tamano button {
+  flex: 1;
+  min-height: 2.75rem;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--basalto);
+  font-weight: 700;
+}
+.selector-tamano [data-tamano="grande"] { font-size: 1.15rem; }
+.selector-tamano [data-tamano="muy-grande"] { font-size: 1.3rem; }
+.selector-tamano [aria-pressed="true"] {
+  border-color: var(--atlantico);
+  background: #e6f0f3;
+  color: var(--atlantico);
+}
+
+/* Interruptor tipo iOS */
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--malpais);
+}
+.interruptor::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--blanco);
+  transition: transform 150ms ease;
+}
+.interruptor[aria-checked="true"] {
+  background: var(--atlantico);
+}
+.interruptor[aria-checked="true"]::after {
+  transform: translateX(1.25rem);
+}
+.interruptor:disabled {
+  opacity: 0.4;
+}
+.interruptor:active {
+  transform: none;
+}
+
+/* ---------- 13. Modo alto contraste (activado desde el panel) ---------- */
+.alto-contraste {
+  --arena: #ffffff;
+  --malpais: #1c1917;
+  --borde: #1c1917;
+  --atlantico: #003a4d;
+  --volcan: #7c2d12;
+}
+.alto-contraste body {
+  color: #000;
+}
+.alto-contraste a:not(.marca):not(.boton) {
+  text-decoration: underline;
+}
+.alto-contraste .cabecera {
+  background-color: #003a4d;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.alto-contraste .tarjeta,
+.alto-contraste .filtro,
+.alto-contraste .cifras div {
+  border-width: 2px;
+}
+.alto-contraste .etapa-boton {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- 14. Páginas de texto (declaración de accesibilidad) ---------- */
+.pagina-texto {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 6rem;
+}
+.pagina-texto h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+.pagina-texto h2 {
+  font-size: 1.35rem;
+  margin-top: 2rem;
 }
