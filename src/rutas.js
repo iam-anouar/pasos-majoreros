@@ -56,8 +56,23 @@ function convertirRuta(geojson, archivo) {
       lng: f.geometry.coordinates[0],
     }))
 
+  // Kilómetros acumulados en cada punto de la línea (para saber cuánto llevas)
+  const acumuladoKm = [0]
+  for (let i = 1; i < linea.length; i++) {
+    const [la1, ln1] = linea[i - 1]
+    const [la2, ln2] = linea[i]
+    acumuladoKm.push(acumuladoKm[i - 1] + distanciaKm(la1, ln1, la2, ln2))
+  }
+  // Ajuste fino para que el total coincida con la distancia oficial de la ruta
+  const factor = p.distance_km / acumuladoKm[acumuladoKm.length - 1]
+  for (let i = 0; i < acumuladoKm.length; i++) acumuladoKm[i] *= factor
+
+  const final = paradasFin(puntos)
+
   return {
     id: p.id,
+    destino: final,
+    acumuladoKm,
     nombre: p.name,
     dificultad: p.difficulty,
     descripcion: p.description,
@@ -66,10 +81,37 @@ function convertirRuta(geojson, archivo) {
     bajadaM: p.descent_m,
     horas: p.time_h,
     altitudMax: Math.round(Math.max(...linea.map((c) => c[2] ?? 0))),
-    gpx: `${import.meta.env.BASE_URL}data/rutas/${archivo}.gpx`,
     linea,
     paradas,
   }
+}
+
+// Nombre corto del lugar donde termina la ruta (las 3 son de solo ida)
+function paradasFin(puntos) {
+  const fin = puntos.find((f) => f.properties.type === 'fin')
+  return fin ? fin.properties.name.replace(/^Iglesia de [^(]+\((.+)\)$/, '$1').replace(' y parada de guagua', '') : ''
+}
+
+/**
+ * Dónde estás respecto a una ruta: busca el punto de la línea más cercano.
+ * Devuelve los km que llevas hechos y a cuántos metros estás del camino.
+ */
+export function progresoEnRuta(ruta, lat, lng) {
+  let mejor = 0
+  let menorKm = Infinity
+  ruta.linea.forEach(([la, ln], i) => {
+    const d = distanciaKm(lat, lng, la, ln)
+    if (d < menorKm) {
+      menorKm = d
+      mejor = i
+    }
+  })
+  return { kmHechos: ruta.acumuladoKm[mejor], metrosAlCamino: Math.round(menorKm * 1000) }
+}
+
+// 0.35 -> "350 m" · 2.14 -> "2,1 km"
+export function formatoDistancia(km) {
+  return km < 1 ? `${Math.round((km * 1000) / 10) * 10} m` : formatoKm(km)
 }
 
 // ---------- Formatos para mostrar los datos ----------

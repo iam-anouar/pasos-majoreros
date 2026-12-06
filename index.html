@@ -27,13 +27,26 @@
         </svg>
         <span>Pasos Majoreros</span>
       </a>
+
+      <!-- Menú: en móvil se abre con el botón; en escritorio se ve siempre -->
+      <nav class="menu" aria-label="Principal">
+        <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-lista">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <span>Menú</span>
+        </button>
+        <ul id="menu-lista" class="menu-lista">
+          <li><a href="#titulo-rutas" data-listado>Rutas</a></li>
+          <li><a href="#como-llegar" data-listado>Cómo llegar</a></li>
+          <li><a href="#consejos" data-listado>Antes de salir</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main class="app">
       <!-- PANEL LATERAL: listado de rutas o ficha de la ruta elegida -->
       <section id="panel" class="panel" tabindex="-1" aria-label="Rutas">
         <div id="vista-listado">
-          <h1 class="titulo-app">Rutas a pie desde el Parque Tecnológico</h1>
+          <h1 class="titulo-app" id="titulo-rutas" tabindex="-1">Rutas a pie desde el Parque Tecnológico</h1>
           <p class="intro">
             Tres caminos que salen de la puerta del Parque Tecnológico de Fuerteventura,
             en Los Estancos. Elige una ruta para ver su recorrido y sus paradas.
@@ -50,9 +63,21 @@
           <!-- Las tarjetas las crea ui.js a partir de los GeoJSON -->
           <ul id="lista-rutas" class="lista-rutas" aria-live="polite"></ul>
 
-          <section class="consejos" aria-labelledby="titulo-consejos">
+          <section class="bloque" id="como-llegar" tabindex="-1" aria-labelledby="titulo-llegar">
+            <h2 id="titulo-llegar">Cómo llegar a la salida</h2>
+            <p>
+              Las tres rutas empiezan en la entrada del Parque Tecnológico de Fuerteventura,
+              en Los Estancos, junto a la carretera FV-10 y a unos 4 km de Puerto del Rosario.
+            </p>
+            <a class="boton boton-secundario" href="https://www.google.com/maps/dir/?api=1&destination=28.52365,-13.8929&travelmode=walking" target="_blank" rel="noopener">
+              Ver indicaciones en Google Maps<span class="visually-hidden"> (se abre en otra pestaña)</span>
+            </a>
+          </section>
+
+          <section class="bloque consejos" id="consejos" tabindex="-1" aria-labelledby="titulo-consejos">
             <h2 id="titulo-consejos">Antes de salir</h2>
             <ul>
+              <li>Las rutas son de solo ida: piensa antes cómo vas a volver (guagua, taxi o que te recojan).</li>
               <li>Lleva al menos 1,5 litros de agua por persona: en el camino no hay fuentes.</li>
               <li>Protégete del sol y del viento, incluso en invierno.</li>
               <li>Usa calzado cerrado: hay tramos de piedra suelta.</li>

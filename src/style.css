@@ -253,14 +253,6 @@ button:active, .boton:active {
   white-space: nowrap;
 }
 
-.consejos {
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--borde);
-}
-.consejos h2 {
-  font-size: 1.1rem;
-}
 .consejos ul {
   padding-left: 1.2rem;
   color: var(--malpais);
@@ -333,8 +325,8 @@ button:active, .boton:active {
   font-weight: 700;
 }
 .acciones {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
@@ -623,7 +615,7 @@ button:active, .boton:active {
     scroll-behavior: auto !important;
   }
   /* sin desplazamiento: solo un fundido suave */
-  .desde-derecha, .desde-izquierda {
+  .desde-derecha, .desde-izquierda, .menu-lista.abierta {
     animation: aparecer 150ms ease;
   }
   button:active, .boton:active {
@@ -929,4 +921,128 @@ button:active, .boton:active {
 .pagina-texto h2 {
   font-size: 1.35rem;
   margin-top: 2rem;
+}
+
+/* ---------- 15. Menú principal ---------- */
+.menu {
+  position: relative;
+}
+.boton-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--blanco);
+  font-weight: 700;
+}
+.boton-menu svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.boton-menu:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.menu-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-lista a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.5rem;
+  color: var(--blanco);
+  font-weight: 700;
+  text-decoration: none;
+}
+.menu-lista a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.cabecera :focus-visible {
+  outline-color: var(--blanco);
+}
+
+/* Móvil: desplegable bajo la cabecera */
+@media (max-width: 899px) {
+  .menu-lista {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 13rem;
+    padding: 0.4rem;
+    border-radius: 0.9rem;
+    background: var(--atlantico);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform-origin: top right; /* nace del botón que lo abre */
+  }
+  .menu-lista.abierta {
+    display: block;
+    animation: abrir-menu 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes abrir-menu {
+  from { opacity: 0; transform: scale(0.96); }
+}
+/* Escritorio: enlaces siempre visibles */
+@media (min-width: 900px) {
+  .boton-menu {
+    display: none;
+  }
+  .menu-lista {
+    display: flex;
+    gap: 0.25rem;
+  }
+}
+
+/* ---------- 16. Bloques del listado y ficha (cliente) ---------- */
+.bloque {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+.bloque:focus {
+  outline: none;
+}
+.bloque h2 {
+  font-size: 1.1rem;
+}
+.bloque p {
+  color: var(--malpais);
+}
+.titulo-app:focus {
+  outline: none;
+}
+.tarjeta-destino {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--malpais);
+  font-size: 0.95rem;
+}
+.aviso-ida {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  background: #fdf0e8;
+  border-left: 4px solid var(--volcan);
+  font-size: 0.95rem;
+}
+.boton-ancho {
+  grid-column: 1 / -1;
+}
+.boton.en-curso {
+  background: var(--basalto);
+  border-color: var(--basalto);
+}
+.ayuda-empezar {
+  margin-top: -0.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--malpais);
+  font-size: 0.9rem;
 }

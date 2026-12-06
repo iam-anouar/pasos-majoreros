@@ -36,6 +36,7 @@ function pintarListado(visibles) {
           <span class="tarjeta-titulo">${ruta.nombre}</span>
           ${insignia(ruta.dificultad)}
         </span>
+        <span class="tarjeta-destino">Del Parque Tecnológico a ${ruta.destino}</span>
         <span class="datos-cortos">
           <span>${formatoKm(ruta.distanciaKm)}</span>
           <span>+${ruta.subidaM} m de subida</span>
@@ -93,12 +94,23 @@ export function mostrarFicha(ruta) {
       <div><dt>Bajada acumulada</dt><dd>−${ruta.bajadaM} m</dd></div>
     </dl>
 
+    <p class="aviso-ida">
+      <strong>Ruta de solo ida.</strong> Termina en ${ruta.destino}.
+      ${ruta.paradas[ruta.paradas.length - 1].descripcion}
+    </p>
+
     <div class="acciones">
-      <a class="boton" href="https://www.google.com/maps/dir/?api=1&destination=${INICIO.lat},${INICIO.lng}&travelmode=walking" target="_blank" rel="noopener">
+      <button type="button" class="boton boton-ancho" id="empezar-ruta" aria-pressed="false">
+        Empezar la ruta
+      </button>
+      <a class="boton boton-secundario" href="${enlaceComoLlegar()}" target="_blank" rel="noopener">
         Cómo llegar a la salida<span class="visually-hidden"> (se abre en otra pestaña)</span>
       </a>
-      <a class="boton boton-secundario" href="${ruta.gpx}" download>Descargar GPX</a>
+      <button type="button" class="boton boton-secundario" id="compartir">Compartir</button>
     </div>
+    <p class="ayuda-empezar" id="ayuda-empezar">
+      Con la ruta empezada, el mapa te sigue y te dice cuánto llevas, cuánto queda y cuál es la próxima parada.
+    </p>
 
     <section class="etapas" aria-labelledby="titulo-etapas">
       <h3 id="titulo-etapas">Etapas del recorrido</h3>
@@ -113,6 +125,13 @@ export function mostrarFicha(ruta) {
     </p>`
 
   vistaFicha.querySelector('#volver').addEventListener('click', acciones.volver)
+  const botonEmpezar = vistaFicha.querySelector('#empezar-ruta')
+  botonEmpezar.setAttribute('aria-describedby', 'ayuda-empezar')
+  botonEmpezar.addEventListener('click', () => {
+    if (botonEmpezar.getAttribute('aria-pressed') === 'true') acciones.terminar()
+    else acciones.empezar(ruta)
+  })
+  vistaFicha.querySelector('#compartir').addEventListener('click', (e) => compartir(ruta, e.currentTarget))
   vistaFicha.querySelectorAll('.etapa-boton').forEach((b) =>
     b.addEventListener('click', () => acciones.irAParada(Number(b.dataset.indice))),
   )
@@ -148,6 +167,37 @@ export function mostrarListado(idAnterior) {
   entrar(vistaListado, 'desde-izquierda') // sale por donde entró (coherencia espacial)
   const tarjeta = lista.querySelector(`[data-id="${idAnterior}"]`)
   if (tarjeta) tarjeta.focus()
+}
+
+/** Cambia el botón "Empezar la ruta" / "Terminar la ruta" */
+export function marcarSeguimiento(activo) {
+  const boton = document.getElementById('empezar-ruta')
+  if (!boton) return
+  boton.setAttribute('aria-pressed', String(activo))
+  boton.textContent = activo ? 'Terminar la ruta' : 'Empezar la ruta'
+  boton.classList.toggle('en-curso', activo)
+}
+
+// Google Maps con indicaciones a pie hasta la salida
+export function enlaceComoLlegar() {
+  return `https://www.google.com/maps/dir/?api=1&destination=${INICIO.lat},${INICIO.lng}&travelmode=walking`
+}
+
+// Compartir el enlace directo a la ruta: menú del móvil o, si no hay, copiar
+async function compartir(ruta, boton) {
+  const url = `${location.origin}${location.pathname}#${ruta.id}`
+  const datos = { title: `${ruta.nombre} · Pasos Majoreros`, text: `Ruta a pie: ${ruta.nombre}`, url }
+  try {
+    if (navigator.share) {
+      await navigator.share(datos)
+      return
+    }
+    await navigator.clipboard.writeText(url)
+    boton.textContent = 'Enlace copiado'
+    setTimeout(() => (boton.textContent = 'Compartir'), 2500)
+  } catch {
+    // El usuario cerró el menú de compartir: no hacemos nada
+  }
 }
 
 // Animación corta de entrada. La ficha entra desde la derecha y,
