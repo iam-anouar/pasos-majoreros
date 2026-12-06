@@ -77,5 +77,5 @@ Objetivo: WCAG 2.2 nivel AA. Contraste mínimo 4,5:1, uso completo con teclado, 
 ## Licencias
 
 - **Código:** [MIT](LICENSE).
-- **Textos, rutas y diseño:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Obra registrada en Safe Creative.
+- **Textos, rutas y diseño:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Registro en Safe Creative: [2612067868257](https://www.safecreative.org/work/2612067868257-pasos-majoreros).
 - **Datos cartográficos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), © [OpenTopoMap](https://opentopomap.org) (CC BY-SA), imágenes de satélite © Esri, Maxar, Earthstar Geographics.
