@@ -15,8 +15,10 @@ Rutas a pie que salen del Parque Tecnológico de Fuerteventura (Los Estancos), c
   | Barranco de Río Cabras | 11,6 km | +74 m | 3 h 5 min | Media |
   | Casillas del Ángel | 10,5 km | +384 m | 3 h 35 min | Difícil |
 
-- **Ficha de cada ruta** con cifras, etapas en orden, enlace para llegar a la salida y descarga del GPX.
+- **Ficha de cada ruta** con cifras, etapas en orden, aviso de que es de solo ida y cómo volver, enlace para llegar a la salida y botón para compartir.
+- **Empezar la ruta**: el mapa te sigue y te dice cuánto llevas, cuánto queda y cuál es la próxima parada.
 - **Ubicación en tiempo real** (Geolocation API) y distancia en línea recta hasta la salida.
+- **Menú** con Rutas, Cómo llegar y Antes de salir.
 - **Filtro por dificultad** sincronizado con el mapa.
 - **Enlaces directos** a cada ruta: `#r1`, `#r2`, `#r3`.
 - **Panel de accesibilidad**: tamaño de letra, alto contraste y guía por voz.
@@ -59,6 +61,7 @@ src/
   mapa.js               Mapa, capas, rutas y marcadores
   gps.js                Ubicación en tiempo real
   ui.js                 Listado, filtros y ficha
+  menu.js               Menú principal
   accesibilidad.js      Botón y panel de accesibilidad
   style.css             Estilos y variables del sistema de diseño
 ```
