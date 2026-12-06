@@ -9,9 +9,11 @@ import './style.css' // el último, para poder sobrescribir Bootstrap y Leaflet
 
 import { cargarRutas } from './rutas.js'
 import { crearMapa, dibujarRutas, seleccionarRuta } from './mapa.js'
+import { crearBotonGps } from './gps.js'
 
 async function iniciar() {
-  crearMapa('mapa')
+  const mapa = crearMapa('mapa')
+  crearBotonGps(mapa, 'estado-gps')
 
   try {
     const rutas = await cargarRutas()
