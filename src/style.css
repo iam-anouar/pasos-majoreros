@@ -37,10 +37,27 @@
   --bs-border-radius: 0.5rem;
 }
 
-/* 3. TIPOGRAFÍA */
+/* 3. TIPOGRAFÍA
+   Idea de la guía Apple: cada tamaño lleva su propio interlineado
+   y espaciado entre letras. Títulos grandes = letras más juntas y
+   líneas más apretadas; texto normal = más aire para leer bien. */
+body {
+  line-height: 1.5; /* texto cómodo de leer */
+}
 h1, h2, h3, .navbar-brand {
   font-family: var(--fuente-titulos);
   font-weight: 700;
+  letter-spacing: -0.02em; /* letras un poco más juntas en grande */
+  line-height: 1.15;       /* líneas más apretadas en grande */
+}
+h1 {
+  /* crece con la pantalla: mínimo 1,75rem, máximo 2,5rem (en rem para
+     que respete el tamaño de letra que elija el usuario) */
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+/* Texto pequeño: un poco más de espacio entre letras para leerlo mejor */
+small, .small, .badge {
+  letter-spacing: 0.01em;
 }
 
 /* 4. BOTÓN PRINCIPAL con el color Volcán
@@ -54,15 +71,32 @@ h1, h2, h3, .navbar-brand {
   --bs-btn-active-border-color: #7c2d12;
 }
 
+/* Respuesta al pulsar (guía Apple: el botón reacciona AL APRETAR,
+   no al soltar). Se encoge un poco, como un botón real. */
+.btn {
+  transition: transform 100ms ease-out;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
 /* 5. FOCO VISIBLE al navegar con teclado (WCAG) */
 :focus-visible {
   outline: 3px solid var(--atlantico);
   outline-offset: 2px;
 }
 
-/* 6. CABECERA */
+/* 6. CABECERA
+   Se queda fija arriba y es un poco translúcida: el contenido pasa
+   por debajo con desenfoque (idea de "materiales" de la guía Apple).
+   El azul es casi opaco para que el texto blanco siga contrastando. */
 .cabecera {
-  background-color: var(--atlantico);
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* por encima del mapa de Leaflet */
+  background-color: rgba(15, 94, 120, 0.92);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); /* Safari */
 }
 .cabecera .nav-link {
   color: var(--blanco);
@@ -96,11 +130,37 @@ h1, h2, h3, .navbar-brand {
   margin-bottom: 0.5rem;
 }
 
-/* 10. Si el usuario pide menos movimiento, quitamos animaciones */
+/* 10. PREFERENCIAS DEL SISTEMA (accesibilidad)
+   La guía Apple dice: "menos movimiento" no es "nada", es más suave.
+   Quitamos los movimientos (escalas, desplazamientos) pero dejamos
+   los cambios de color, que ayudan a entender qué pasa. */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
-    transition: none !important;
     scroll-behavior: auto !important;
+  }
+  .btn:active {
+    transform: none; /* sin encogerse */
+  }
+}
+
+/* Si el usuario pide menos transparencias: cabecera sólida */
+@media (prefers-reduced-transparency: reduce) {
+  .cabecera {
+    background-color: var(--atlantico);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Si el usuario pide más contraste: cabecera sólida y bordes marcados */
+@media (prefers-contrast: more) {
+  .cabecera {
+    background-color: var(--atlantico);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .btn {
+    border-width: 2px;
   }
 }
