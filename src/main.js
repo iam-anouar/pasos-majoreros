@@ -1,14 +1,24 @@
-// ===============================
-// main.js: punto de entrada de la web
-// ===============================
-
-// 1. CSS de Bootstrap (rejilla, botones, tarjetas...)
-import 'bootstrap/dist/css/bootstrap.min.css'
-
-// 2. CSS de Leaflet (necesario para que el mapa se vea bien)
+// =========================================================
+// main.js · Punto de entrada: une el mapa, las rutas y la interfaz
+// =========================================================
+// De Bootstrap solo usamos Reboot (estilos base) y las utilidades: así la web pesa menos
+import 'bootstrap/dist/css/bootstrap-reboot.min.css'
+import 'bootstrap/dist/css/bootstrap-utilities.min.css'
 import 'leaflet/dist/leaflet.css'
+import './style.css' // el último, para poder sobrescribir Bootstrap y Leaflet
 
-// 3. Nuestro CSS: va el último para poder cambiar los colores de Bootstrap
-import './style.css'
+import { cargarRutas } from './rutas.js'
+import { crearMapa, dibujarRutas, seleccionarRuta } from './mapa.js'
 
-// En el Paso 4 aquí importaremos el mapa: import { iniciarMapa } from './mapa.js'
+async function iniciar() {
+  crearMapa('mapa')
+
+  try {
+    const rutas = await cargarRutas()
+    dibujarRutas(rutas, (id) => seleccionarRuta(rutas.find((r) => r.id === id)))
+  } catch (error) {
+    console.error(error)
+  }
+}
+
+iniciar()

@@ -1,0 +1,147 @@
+// =========================================================
+// mapa.js · Mapa de Leaflet: capas, rutas y puntos de interés
+// =========================================================
+import L from 'leaflet'
+import { INICIO, DIFICULTAD, formatoKm } from './rutas.js'
+
+// Colores de cada dificultad (los mismos que en style.css)
+const COLORES = { facil: '#15803d', media: '#b45309', dificil: '#b91c1c' }
+
+let mapa
+const capasRuta = {} // id de ruta -> capa de Leaflet con su línea
+let capaParadas // marcadores de la ruta seleccionada
+let marcadoresParadas = [] // para abrirlos desde la lista de etapas
+let rutaActiva = null
+
+/** Crea el mapa con sus capas base y el punto de inicio */
+export function crearMapa(idContenedor) {
+  mapa = L.map(idContenedor, {
+    center: [INICIO.lat, INICIO.lng],
+    zoom: 13,
+    keyboard: true, // flechas para mover y +/- para el zoom
+    zoomControl: false,
+  })
+  L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa)
+
+  // --- Capas base ---
+  const callejero = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  })
+  const topografico = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17,
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a> (CC BY-SA)',
+  })
+  const satelite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    { maxZoom: 19, attribution: 'Imagen © Esri, Maxar, Earthstar Geographics' },
+  )
+  topografico.addTo(mapa) // por defecto: topográfico, el más útil para caminar
+
+  L.control
+    .layers({ Topográfico: topografico, Callejero: callejero, Satélite: satelite }, null, { position: 'topright' })
+    .addTo(mapa)
+
+  // --- Marcador del punto de salida ---
+  L.marker([INICIO.lat, INICIO.lng], {
+    icon: L.divIcon({ className: 'marcador-inicio', html: '<span></span>', iconSize: [28, 28] }),
+    title: `Salida: ${INICIO.nombre}`,
+    alt: `Salida: ${INICIO.nombre}`,
+    zIndexOffset: 1000,
+  })
+    .bindPopup(`<strong>Salida de todas las rutas</strong><br>${INICIO.nombre}`)
+    .addTo(mapa)
+
+  capaParadas = L.layerGroup().addTo(mapa)
+  return mapa
+}
+
+/** Dibuja todas las rutas. Al pulsar una línea se llama a alElegir(id) */
+export function dibujarRutas(rutas, alElegir) {
+  const limites = L.latLngBounds([])
+
+  rutas.forEach((ruta) => {
+    const puntos = ruta.linea.map(([lat, lng]) => [lat, lng])
+    // Dos líneas: un borde blanco debajo y el color encima, para que se vea en cualquier capa
+    const borde = L.polyline(puntos, { color: '#fff', weight: 8, opacity: 0.9 })
+    const linea = L.polyline(puntos, { color: COLORES[ruta.dificultad], weight: 4.5 })
+    const grupo = L.featureGroup([borde, linea]).addTo(mapa)
+
+    grupo.bindTooltip(`${ruta.nombre} (${DIFICULTAD[ruta.dificultad].toLowerCase()}, ${formatoKm(ruta.distanciaKm)})`, { sticky: true })
+    grupo.on('click', () => alElegir(ruta.id))
+
+    capasRuta[ruta.id] = { grupo, borde, linea }
+    limites.extend(grupo.getBounds())
+  })
+
+  mapa.fitBounds(limites, { padding: [24, 24] })
+}
+
+/** Resalta una ruta, atenúa las demás y muestra sus paradas */
+export function seleccionarRuta(ruta) {
+  rutaActiva = ruta ? ruta.id : null
+
+  Object.entries(capasRuta).forEach(([id, capa]) => {
+    const activa = !rutaActiva || id === rutaActiva
+    capa.linea.setStyle({ opacity: activa ? 1 : 0.35, weight: id === rutaActiva ? 6 : 4.5 })
+    capa.borde.setStyle({ opacity: activa ? 0.9 : 0.3, weight: id === rutaActiva ? 10 : 8 })
+    if (id === rutaActiva) capa.grupo.bringToFront()
+  })
+
+  capaParadas.clearLayers()
+  marcadoresParadas = []
+  if (!ruta) return
+
+  // Las paradas van numeradas: siguen el orden real del recorrido
+  ruta.paradas.forEach((parada) => {
+    if (parada.tipo === 'inicio') {
+      marcadoresParadas.push(null) // el inicio ya tiene su propio marcador
+      return
+    }
+    const marcador = L.marker([parada.lat, parada.lng], {
+      icon: L.divIcon({
+        className: `marcador-parada ${parada.tipo === 'fin' ? 'es-fin' : ''}`,
+        html: `<span>${parada.tipo === 'fin' ? '' : parada.orden - 1}</span>`,
+        iconSize: [30, 30],
+      }),
+      title: parada.nombre,
+      alt: parada.nombre,
+    }).bindPopup(
+      `<strong>${parada.nombre}</strong><br>` +
+        `<span class="popup-datos">Km ${parada.km.toLocaleString('es-ES')} de la ruta, a ${parada.altitud} m de altitud</span>` +
+        `<p>${parada.descripcion}</p>`,
+    )
+    capaParadas.addLayer(marcador)
+    marcadoresParadas.push(marcador)
+  })
+
+  mapa.flyToBounds(capasRuta[ruta.id].grupo.getBounds(), { padding: [40, 40], duration: reducirMovimiento() ? 0 : 0.6 })
+}
+
+/** Muestra u oculta rutas según el filtro de dificultad */
+export function filtrarRutas(idsVisibles) {
+  Object.entries(capasRuta).forEach(([id, capa]) => {
+    if (idsVisibles.includes(id)) capa.grupo.addTo(mapa)
+    else capa.grupo.remove()
+  })
+}
+
+/** Centra el mapa en una parada y abre su ventana (desde la lista de etapas) */
+export function irAParada(indice) {
+  const marcador = marcadoresParadas[indice]
+  if (!marcador) {
+    mapa.setView([INICIO.lat, INICIO.lng], 15)
+    return
+  }
+  mapa.setView(marcador.getLatLng(), Math.max(mapa.getZoom(), 15), { animate: !reducirMovimiento() })
+  marcador.openPopup()
+}
+
+export function obtenerMapa() {
+  return mapa
+}
+
+// Respeta la preferencia "reducir movimiento" del sistema
+function reducirMovimiento() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}

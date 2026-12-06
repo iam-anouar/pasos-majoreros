@@ -1,32 +1,37 @@
-/* =========================================
-   style.css: colores y fuentes del Figma
-   ========================================= */
+/* =========================================================
+   style.css · Pasos Majoreros
+   Colores y fuentes del sistema de diseño (Figma → Fundamentos)
+   ========================================================= */
 
-/* 1. COLORES DEL PROYECTO (los mismos que en Figma → Fundamentos) */
+/* ---------- 1. Variables ---------- */
 :root {
-  --volcan: #9a3412;     /* marca: botones y ruta activa */
-  --atlantico: #0f5e78;  /* cabecera, enlaces y foco */
-  --basalto: #1c1917;    /* texto principal */
-  --arena: #faf6ef;      /* fondo de la página */
+  /* Marca */
+  --volcan: #9a3412;        /* acciones y ruta activa */
+  --volcan-oscuro: #7c2d12;
+  --atlantico: #0f5e78;     /* cabecera, enlaces y foco */
+  /* Neutros */
+  --basalto: #1c1917;       /* texto */
+  --malpais: #57534e;       /* texto secundario */
+  --arena: #faf6ef;         /* fondo */
+  --borde: #e2d9cb;
   --blanco: #ffffff;
-
-  /* Dificultad (siempre acompañada de texto, no solo color) */
+  /* Dificultad: siempre acompañada de texto */
   --facil: #15803d;
   --media: #b45309;
   --dificil: #b91c1c;
-
-  /* Punto azul del GPS */
+  /* GPS */
   --gps: #2563eb;
 
-  /* Fuentes */
   --fuente-titulos: "Bricolage Grotesque", system-ui, sans-serif;
   --fuente-texto: "Atkinson Hyperlegible", system-ui, sans-serif;
 
-  /* 2. Cambiamos las variables de Bootstrap por las nuestras */
+  --radio: 0.75rem;
+  --alto-cabecera: 3.5rem;
+  --ancho-panel: 24rem;
+
+  /* Bootstrap con nuestros colores */
   --bs-primary: var(--volcan);
   --bs-primary-rgb: 154, 52, 18;
-  --bs-secondary: var(--atlantico);
-  --bs-secondary-rgb: 15, 94, 120;
   --bs-body-bg: var(--arena);
   --bs-body-color: var(--basalto);
   --bs-body-font-family: var(--fuente-texto);
@@ -34,117 +39,465 @@
   --bs-link-color-rgb: 15, 94, 120;
   --bs-link-hover-color: var(--volcan);
   --bs-link-hover-color-rgb: 154, 52, 18;
-  --bs-border-radius: 0.5rem;
 }
 
-/* 3. TIPOGRAFÍA
-   Idea de la guía Apple: cada tamaño lleva su propio interlineado
-   y espaciado entre letras. Títulos grandes = letras más juntas y
-   líneas más apretadas; texto normal = más aire para leer bien. */
-body {
-  line-height: 1.5; /* texto cómodo de leer */
+/* ---------- 2. Tipografía ----------
+   Guía Apple: cada tamaño con su interlineado y espaciado.
+   Grande = letras más juntas y líneas apretadas. Texto = más aire. */
+html {
+  font-size: 100%; /* el panel de accesibilidad cambia este valor */
 }
-h1, h2, h3, .navbar-brand {
+body {
+  line-height: 1.5;
+}
+h1, h2, h3, .marca {
   font-family: var(--fuente-titulos);
   font-weight: 700;
-  letter-spacing: -0.02em; /* letras un poco más juntas en grande */
-  line-height: 1.15;       /* líneas más apretadas en grande */
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
-h1 {
-  /* crece con la pantalla: mínimo 1,75rem, máximo 2,5rem (en rem para
-     que respete el tamaño de letra que elija el usuario) */
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-}
-/* Texto pequeño: un poco más de espacio entre letras para leerlo mejor */
-small, .small, .badge {
-  letter-spacing: 0.01em;
+p, li {
+  max-width: 68ch; /* líneas cortas, más fáciles de leer */
 }
 
-/* 4. BOTÓN PRINCIPAL con el color Volcán
-   (Bootstrap guarda los colores del botón en sus propias variables) */
-.btn-primary {
-  --bs-btn-bg: var(--volcan);
-  --bs-btn-border-color: var(--volcan);
-  --bs-btn-hover-bg: #7c2d12;
-  --bs-btn-hover-border-color: #7c2d12;
-  --bs-btn-active-bg: #7c2d12;
-  --bs-btn-active-border-color: #7c2d12;
-}
-
-/* Respuesta al pulsar (guía Apple: el botón reacciona AL APRETAR,
-   no al soltar). Se encoge un poco, como un botón real. */
-.btn {
-  transition: transform 100ms ease-out;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-
-/* 5. FOCO VISIBLE al navegar con teclado (WCAG) */
+/* ---------- 3. Accesibilidad básica ---------- */
 :focus-visible {
   outline: 3px solid var(--atlantico);
   outline-offset: 2px;
 }
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: var(--basalto);
+  color: var(--blanco);
+  border-radius: var(--radio);
+}
+.saltar:focus {
+  top: 0.5rem;
+}
 
-/* 6. CABECERA
-   Se queda fija arriba y es un poco translúcida: el contenido pasa
-   por debajo con desenfoque (idea de "materiales" de la guía Apple).
-   El azul es casi opaco para que el texto blanco siga contrastando. */
+/* Respuesta al pulsar (guía Apple: reacciona al apretar, no al soltar) */
+button, .boton {
+  transition: transform 100ms ease-out, background-color 150ms ease;
+}
+button:active, .boton:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 4. Cabecera ----------
+   Fija y algo translúcida: el contenido pasa por debajo con desenfoque. */
 .cabecera {
   position: sticky;
   top: 0;
-  z-index: 1000; /* por encima del mapa de Leaflet */
-  background-color: rgba(15, 94, 120, 0.92);
+  z-index: 1100;
+  height: var(--alto-cabecera);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background-color: rgba(15, 94, 120, 0.94);
   backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%); /* Safari */
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  color: var(--blanco);
 }
-.cabecera .nav-link {
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+.marca-icono {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+/* ---------- 5. Estructura de la app ----------
+   Móvil: mapa arriba y panel debajo.
+   Escritorio: panel a la izquierda y mapa ocupando el resto. */
+.app {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.zona-mapa {
+  position: relative;
+  height: 55svh;
+  min-height: 18rem;
+}
+.mapa {
+  height: 100%;
+  background: #e9e4da; /* mientras cargan las teselas */
+}
+.panel {
+  padding: 1.25rem 1rem 2rem;
+  background: var(--arena);
+}
+.panel:focus {
+  outline: none;
+}
+
+@media (min-width: 900px) {
+  .app {
+    flex-direction: row;
+    height: calc(100svh - var(--alto-cabecera));
+  }
+  .panel {
+    width: var(--ancho-panel);
+    flex-shrink: 0;
+    overflow-y: auto;
+    border-right: 1px solid var(--borde);
+    padding: 1.5rem;
+  }
+  .zona-mapa {
+    flex: 1;
+    height: auto;
+  }
+}
+
+/* ---------- 6. Listado ---------- */
+.titulo-app {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+.intro {
+  color: var(--malpais);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.filtro {
+  min-height: 2.75rem; /* 44px: tamaño mínimo táctil */
+  padding: 0 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--basalto);
+  font-weight: 700;
+}
+.filtro[aria-pressed="true"] {
+  background: var(--atlantico);
+  border-color: var(--atlantico);
   color: var(--blanco);
 }
 
-/* 7. MAPA: necesita una altura o no se ve */
-.mapa {
-  height: 60vh;
-  min-height: 320px;
-  border-radius: var(--bs-border-radius);
-  background-color: #e9e4da; /* gris arena mientras carga */
+.lista-rutas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.tarjeta {
+  width: 100%;
+  text-align: left;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-left: 6px solid var(--color-ruta);
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--basalto);
+}
+.tarjeta:hover {
+  border-color: var(--color-ruta);
+}
+.tarjeta[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--color-ruta);
+}
+.tarjeta-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem;
+}
+.tarjeta h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.datos-cortos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  color: var(--malpais);
+  font-size: 0.95rem;
 }
 
-/* 8. INSIGNIAS DE DIFICULTAD */
-.badge-facil   { background-color: var(--facil); }
-.badge-media   { background-color: var(--media); }
-.badge-dificil { background-color: var(--dificil); }
+/* Colores de cada dificultad */
+.facil   { --color-ruta: var(--facil); }
+.media   { --color-ruta: var(--media); }
+.dificil { --color-ruta: var(--dificil); }
 
-/* 9. PIE DE PÁGINA */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-ruta);
+  color: var(--blanco);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.consejos {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+}
+.consejos h2 {
+  font-size: 1.1rem;
+}
+.consejos ul {
+  padding-left: 1.2rem;
+  color: var(--malpais);
+}
+
+/* ---------- 7. Ficha de ruta ---------- */
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--atlantico);
+  font-weight: 700;
+}
+.ficha h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  margin: 0.5rem 0;
+}
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.cifras div {
+  padding: 0.75rem;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+}
+.cifras dt {
+  font-weight: 400;
+  color: var(--malpais);
+  font-size: 0.9rem;
+}
+.cifras dd {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: var(--radio);
+  border: 2px solid var(--volcan);
+  background: var(--volcan);
+  color: var(--blanco);
+  font-weight: 700;
+  text-decoration: none;
+}
+.boton:hover {
+  background: var(--volcan-oscuro);
+  border-color: var(--volcan-oscuro);
+  color: var(--blanco);
+}
+.boton-secundario {
+  background: var(--blanco);
+  color: var(--volcan);
+}
+.boton-secundario:hover {
+  background: #fdf0e8;
+  color: var(--volcan-oscuro);
+}
+
+/* Etapas: alternativa en texto al mapa */
+.etapas h3 {
+  font-size: 1.15rem;
+}
+.etapas ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: etapa;
+}
+.etapas li {
+  position: relative;
+  padding: 0 0 1.25rem 2.75rem;
+}
+/* Línea vertical que une las etapas */
+.etapas li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.95rem;
+  top: 2rem;
+  bottom: 0.25rem;
+  width: 2px;
+  background: var(--borde);
+}
+.etapa-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--volcan);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.etapa-boton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--basalto);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--borde);
+  text-underline-offset: 3px;
+}
+.etapa-boton:hover {
+  text-decoration-color: currentColor;
+}
+.etapa-datos {
+  display: block;
+  color: var(--malpais);
+  font-size: 0.9rem;
+}
+.etapas p {
+  margin: 0.25rem 0 0;
+}
+
+.nota-ruta {
+  color: var(--malpais);
+  font-size: 0.9rem;
+}
+
+/* ---------- 8. Mapa: marcadores y controles ---------- */
+.marcador-inicio span {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--atlantico);
+  border: 4px solid var(--blanco);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.marcador-parada span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--volcan);
+  color: var(--blanco);
+  border: 3px solid var(--blanco);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.marcador-parada.es-fin span {
+  background: var(--basalto);
+}
+.marcador-parada.es-fin span::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--blanco);
+}
+.leaflet-container {
+  font-family: var(--fuente-texto);
+}
+.leaflet-popup-content {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.leaflet-popup-content p {
+  margin: 0.4rem 0 0;
+}
+.popup-datos {
+  color: var(--malpais);
+  font-size: 0.85rem;
+}
+.leaflet-control-layers,
+.leaflet-bar a {
+  font-size: 1rem;
+}
+.leaflet-bar a {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  line-height: 2.75rem !important;
+}
+
+/* ---------- 9. Pie ---------- */
 .pie {
-  background-color: var(--basalto);
+  background: var(--basalto);
   color: #e7e5e4;
+  padding: 2rem 1rem;
+  font-size: 0.95rem;
 }
 .pie a {
-  color: #ffffff;
+  color: var(--blanco);
+}
+.pie-columnas {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.pie-marca {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--blanco);
+  margin-bottom: 0.25rem;
 }
 .pie-titulo {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--blanco);
+  margin-bottom: 0.4rem;
 }
 
-/* 10. PREFERENCIAS DEL SISTEMA (accesibilidad)
-   La guía Apple dice: "menos movimiento" no es "nada", es más suave.
-   Quitamos los movimientos (escalas, desplazamientos) pero dejamos
-   los cambios de color, que ayudan a entender qué pasa. */
+/* ---------- 10. Preferencias del sistema ----------
+   "Menos movimiento" no es "nada": quitamos desplazamientos y escalas,
+   y mantenemos los cambios de color que ayudan a entender. */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .btn:active {
-    transform: none; /* sin encogerse */
+  button:active, .boton:active {
+    transform: none;
   }
 }
-
-/* Si el usuario pide menos transparencias: cabecera sólida */
 @media (prefers-reduced-transparency: reduce) {
   .cabecera {
     background-color: var(--atlantico);
@@ -152,15 +505,13 @@ small, .small, .badge {
     -webkit-backdrop-filter: none;
   }
 }
-
-/* Si el usuario pide más contraste: cabecera sólida y bordes marcados */
 @media (prefers-contrast: more) {
   .cabecera {
     background-color: var(--atlantico);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  .btn {
-    border-width: 2px;
+  .tarjeta, .filtro, .cifras div {
+    border-color: var(--basalto);
   }
 }
