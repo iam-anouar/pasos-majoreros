@@ -20,9 +20,12 @@ Rutas a pie que salen del Parque Tecnológico de Fuerteventura (Los Estancos), c
 - **Empezar la ruta**: el mapa te sigue y te dice cuánto llevas, cuánto queda y cuál es la próxima parada.
 - **Ubicación en tiempo real** (Geolocation API) y distancia en línea recta hasta la salida.
 - **Menú** con Rutas, Cómo llegar y Antes de salir.
-- **Filtro por dificultad** sincronizado con el mapa.
+- **Filtros por dificultad y por distancia**, sincronizados con el mapa.
+- **Etapas sincronizadas con el mapa**: al pulsar una etapa el mapa va al punto, y al pulsar un punto se marca su etapa.
+- **Aviso sin conexión** cuando se pierde internet.
 - **Enlaces directos** a cada ruta: `#r1`, `#r2`, `#r3`.
 - **Panel de accesibilidad**: tamaño de letra, alto contraste y guía por voz.
+- **Escuchar la ruta**: lectura en voz alta de la ficha completa con pausa, detener y velocidad.
 
 ## Tecnologías
 
@@ -64,6 +67,8 @@ src/
   ui.js                 Listado, filtros y ficha
   menu.js               Menú principal
   accesibilidad.js      Botón y panel de accesibilidad
+  voz.js                Lectura en voz alta (pausa, detener, velocidad)
+  conexion.js           Aviso sin conexión
   style.css             Estilos y variables del sistema de diseño
 ```
 
