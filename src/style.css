@@ -49,6 +49,7 @@ html {
 }
 body {
   line-height: 1.5;
+  overflow-wrap: break-word; /* palabras largas no se salen con letra grande */
 }
 h1, h2, h3, .marca {
   font-family: var(--fuente-titulos);
@@ -93,10 +94,12 @@ button:active, .boton:active {
   position: sticky;
   top: 0;
   z-index: 1100;
-  height: var(--alto-cabecera);
+  min-height: var(--alto-cabecera); /* crece si el texto es muy grande */
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  column-gap: 0.5rem;
   padding: 0 1rem;
   background-color: rgba(15, 94, 120, 0.94);
   backdrop-filter: blur(12px) saturate(160%);
@@ -222,6 +225,7 @@ button:active, .boton:active {
 }
 .tarjeta-cabeza {
   display: flex;
+  flex-wrap: wrap; /* con letra grande, la insignia baja de línea */
   justify-content: space-between;
   align-items: start;
   gap: 0.5rem;
@@ -592,8 +596,12 @@ button:active, .boton:active {
     grid-template-columns: 1.3fr 1fr 1.3fr;
   }
 }
+.pie-contenido > * {
+  min-width: 0; /* que las columnas puedan estrecharse */
+}
 .pie-logo {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 0.5rem;

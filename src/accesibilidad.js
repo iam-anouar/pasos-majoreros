@@ -120,9 +120,9 @@ function plantilla() {
     <div class="ajuste">
       <h3 id="titulo-tamano">Tamaño de letra</h3>
       <div class="selector-tamano" role="group" aria-labelledby="titulo-tamano">
-        <button type="button" data-tamano="normal" aria-label="Normal">A</button>
-        <button type="button" data-tamano="grande" aria-label="Grande">A+</button>
-        <button type="button" data-tamano="muy-grande" aria-label="Muy grande">A++</button>
+        <button type="button" data-tamano="normal" aria-label="A, normal">A</button>
+        <button type="button" data-tamano="grande" aria-label="A+, grande">A+</button>
+        <button type="button" data-tamano="muy-grande" aria-label="A++, muy grande">A++</button>
       </div>
     </div>
 
