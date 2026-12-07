@@ -4,16 +4,22 @@
 // Se guardan en localStorage para la próxima visita.
 // =========================================================
 
+import { hayVoz, iniciarVoz, leer as leerEnVoz, detener } from './voz.js'
+
 const CLAVE = 'pasos-majoreros-accesibilidad'
 const TAMANOS = { normal: '100%', grande: '112.5%', 'muy-grande': '125%' }
-const hayVoz = 'speechSynthesis' in window
 
-let ajustes = { tamano: 'normal', contraste: false, voz: false }
+let ajustes = { tamano: 'normal', contraste: false, voz: false, velocidad: 1 }
 
 /** Crea el botón flotante y el panel, y aplica lo guardado */
 export function iniciarAccesibilidad() {
   ajustes = { ...ajustes, ...leer() }
   document.body.insertAdjacentHTML('beforeend', plantilla())
+  // Barra de lectura en voz alta (pausa, detener y velocidad)
+  iniciarVoz(ajustes.velocidad, (v) => {
+    ajustes.velocidad = v
+    guardar()
+  })
 
   const boton = document.getElementById('abrir-accesibilidad')
   const panel = document.getElementById('panel-accesibilidad')
@@ -43,22 +49,25 @@ export function iniciarAccesibilidad() {
   interruptorVoz.addEventListener('click', () => {
     ajustes.voz = !ajustes.voz
     aplicar()
-    if (ajustes.voz) hablar('Guía por voz activada. Al elegir una ruta te leeré sus datos.')
-    else speechSynthesis.cancel()
+    if (ajustes.voz) hablar('Guía por voz activada. Al elegir una ruta te leeré sus datos y sus paradas.', 'Guía por voz')
+    else detener()
   })
 
   aplicar()
 }
 
-/** Lee un texto en voz alta si el usuario activó la guía por voz */
-export function hablar(texto) {
-  if (!ajustes.voz || !hayVoz) return
-  speechSynthesis.cancel() // corta lo anterior para no acumular mensajes
-  const frase = new SpeechSynthesisUtterance(texto)
-  frase.lang = 'es-ES'
-  frase.rate = 1
-  speechSynthesis.speak(frase)
+/** Guía por voz: lee el texto solo si el usuario la activó en el panel */
+export function hablar(texto, titulo) {
+  if (!ajustes.voz) return
+  leerEnVoz(texto, titulo)
 }
+
+/** Botón "Escuchar": lee siempre, porque lo ha pedido el usuario */
+export function escuchar(texto, titulo) {
+  leerEnVoz(texto, titulo)
+}
+
+export { hayVoz }
 
 // Aplica los ajustes a la página y actualiza el estado de los controles
 function aplicar() {
@@ -129,7 +138,7 @@ function plantilla() {
     <div class="ajuste ajuste-fila">
       <div>
         <h3 id="titulo-voz">Guía por voz</h3>
-        <p id="ayuda-voz">${hayVoz ? 'Lee en voz alta los datos de la ruta y de cada etapa.' : 'Tu navegador no permite la lectura en voz alta.'}</p>
+        <p id="ayuda-voz">${hayVoz ? 'Lee en voz alta cada ruta al abrirla y avisa al llegar a cada parada.' : 'Tu navegador no permite la lectura en voz alta.'}</p>
       </div>
       <button type="button" id="interruptor-voz" class="interruptor" role="switch"
         aria-checked="false" aria-labelledby="titulo-voz" aria-describedby="ayuda-voz" ${hayVoz ? '' : 'disabled'}></button>

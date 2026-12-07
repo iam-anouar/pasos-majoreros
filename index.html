@@ -53,11 +53,18 @@
           </p>
 
           <!-- Filtro por dificultad -->
-          <div class="filtros" role="group" aria-label="Filtrar por dificultad">
+          <p class="etiqueta-filtro" id="et-dificultad">Dificultad</p>
+          <div class="filtros" data-tipo="dificultad" role="group" aria-labelledby="et-dificultad">
             <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
             <button type="button" class="filtro" data-filtro="facil" aria-pressed="false">Fácil</button>
             <button type="button" class="filtro" data-filtro="media" aria-pressed="false">Media</button>
             <button type="button" class="filtro" data-filtro="dificil" aria-pressed="false">Difícil</button>
+          </div>
+          <p class="etiqueta-filtro" id="et-distancia">Distancia</p>
+          <div class="filtros" data-tipo="distancia" role="group" aria-labelledby="et-distancia">
+            <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filtro" data-filtro="corta" aria-pressed="false">Menos de 6 km</button>
+            <button type="button" class="filtro" data-filtro="larga" aria-pressed="false">6 km o más</button>
           </div>
 
           <!-- Las tarjetas las crea ui.js a partir de los GeoJSON -->
@@ -93,6 +100,8 @@
       <!-- MAPA -->
       <section class="zona-mapa" aria-label="Mapa">
         <div id="mapa" class="mapa"></div>
+        <!-- Aviso cuando se pierde la conexión a internet -->
+        <p id="aviso-conexion" class="aviso-conexion" role="status" aria-live="polite" hidden></p>
         <!-- Mensajes del GPS: aria-live para que el lector de pantalla los lea -->
         <p id="estado-gps" class="estado-gps" role="status" aria-live="polite" hidden></p>
       </section>

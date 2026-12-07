@@ -13,6 +13,7 @@ let capaParadas // marcadores de la ruta seleccionada
 let marcadoresParadas = [] // para abrirlos desde la lista de etapas
 let rutaActiva = null
 let limitesTodas // encuadre con todas las rutas
+let avisarParada = () => {} // main.js nos dice qué hacer al pulsar una parada
 
 /** Crea el mapa con sus capas base y el punto de inicio */
 export function crearMapa(idContenedor) {
@@ -62,6 +63,11 @@ export function crearMapa(idContenedor) {
 
   capaParadas = L.layerGroup().addTo(mapa)
   return mapa
+}
+
+/** Función que se llama al pulsar una parada en el mapa (para marcarla en la lista) */
+export function alPulsarParada(funcion) {
+  avisarParada = funcion
 }
 
 /** Dibuja todas las rutas. Al pulsar una línea se llama a alElegir(id) */
@@ -125,6 +131,9 @@ export function seleccionarRuta(ruta) {
         `<span class="popup-datos">Km ${parada.km.toLocaleString('es-ES')} de la ruta, a ${parada.altitud} m de altitud</span>` +
         `<p>${parada.descripcion}</p>`,
     )
+    // Mapa → lista: al pulsar el punto se marca su etapa en la lista
+    const indice = marcadoresParadas.length
+    marcador.on('click', () => avisarParada(indice))
     capaParadas.addLayer(marcador)
     marcadoresParadas.push(marcador)
   })

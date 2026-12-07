@@ -168,11 +168,19 @@ button:active, .boton:active {
   color: var(--malpais);
 }
 
+.etiqueta-filtro {
+  margin: 1rem 0 0.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
 .filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 1.25rem 0;
+  margin: 0 0 0.5rem;
+}
+.filtros[data-tipo="distancia"] {
+  margin-bottom: 1.25rem;
 }
 .filtro {
   min-height: 2.75rem; /* 44px: tamaño mínimo táctil */
@@ -1103,4 +1111,125 @@ button:active, .boton:active {
   margin-bottom: 1.5rem;
   color: var(--malpais);
   font-size: 0.9rem;
+}
+
+/* ---------- 17. Etapa marcada (sincronizada con el mapa) ---------- */
+.etapas li {
+  transition: background-color 200ms ease;
+  border-radius: var(--radio);
+}
+.etapas li.etapa-activa {
+  background: #fdf0e8;
+  box-shadow: 0 0 0 6px #fdf0e8; /* el fondo sobresale un poco sin mover el texto */
+}
+.etapas li.etapa-activa .etapa-num {
+  box-shadow: 0 0 0 3px var(--blanco), 0 0 0 5px var(--volcan);
+}
+
+/* ---------- 18. Aviso sin conexión ---------- */
+.aviso-conexion {
+  position: absolute;
+  z-index: 1001;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 7rem);
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--facil);
+  color: var(--blanco);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 12px rgba(28, 25, 23, 0.25);
+}
+.aviso-conexion.sin-red {
+  background: var(--basalto);
+}
+
+/* ---------- 19. Barra de lectura en voz alta ---------- */
+.barra-voz {
+  position: fixed;
+  z-index: 1150;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(100vw - 6rem); /* deja sitio al botón de accesibilidad */
+  padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--blanco);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.barra-voz[hidden] {
+  display: none;
+}
+.barra-voz-icono {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.voz-estado {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 12rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.voz-boton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--blanco);
+}
+.voz-boton:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.voz-boton svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+.barra-voz :focus-visible {
+  outline-color: var(--blanco);
+}
+.voz-velocidad select {
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--blanco);
+  font-weight: 700;
+}
+.voz-velocidad option {
+  color: var(--basalto);
+}
+@media (max-width: 899px) {
+  .barra-voz {
+    left: auto;
+    right: 1rem;
+    transform: none;
+  }
+  .voz-estado {
+    max-width: 6rem;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .barra-voz {
+    background: var(--basalto);
+    backdrop-filter: none;
+  }
 }
