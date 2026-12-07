@@ -996,6 +996,12 @@ button:active, .boton:active {
   font-size: 1.35rem;
   margin-top: 2rem;
 }
+.pagina-texto h3 {
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  margin-top: 1.25rem;
+}
 
 /* ---------- 15. Menú principal ---------- */
 .menu {
