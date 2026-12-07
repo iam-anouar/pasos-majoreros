@@ -85,3 +85,7 @@ Objetivo: WCAG 2.2 nivel AA. Contraste mínimo 4,5:1, uso completo con teclado, 
 - **Código:** [MIT](LICENSE).
 - **Textos, rutas y diseño:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Registro en Safe Creative: [2612077868803](https://www.safecreative.org/work/2612077868803-pasos-majoreros-rutas-a-pie-desde-el-parque-tecnologico-de-fuerteventura).
 - **Datos cartográficos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), © [OpenTopoMap](https://opentopomap.org) (CC BY-SA), imágenes de satélite © Esri, Maxar, Earthstar Geographics.
+
+## Autor
+
+Anouar Outouli · CIFP Majada Marcial · 2º DAW
